@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pengaturan - Catatan Utang</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg">
+  <header class="topbar">
+    <h1 class="brand">Catatan Utang</h1>
+    <nav class="nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="list.html">Daftar</a>
+      <a href="form.html">Tambah</a>
+      <a href="settings.html" class="active">Pengaturan</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="card small">
+      <h2>Pengaturan & Backup</h2>
+      <label>Atur / Ubah PIN
+        <input id="newPin" type="password" maxlength="6" placeholder="••••" inputmode="numeric" />
+      </label>
+      <div class="row">
+        <button id="savePin" class="btn">Simpan PIN</button>
+        <button id="clearData" class="btn ghost">Hapus Semua Data</button>
+      </div>
+      <hr />
+      <h3>Backup / Export</h3>
+      <p class="muted small-text">Download file JSON berisi data transaksi (opsional).</p>
+      <div class="row">
+        <button id="exportBtn" class="btn">Export (.json)</button>
+        <button id="importBtn" class="btn ghost" onclick="document.getElementById('fileInput').click()">Import</button>
+        <input id="fileInput" type="file" accept="application/json" style="display:none" />
+      </div>
+    </section>
+  </main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard - Catatan Utang</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg">
+    <header class="topbar">
+      <h1 class="brand">Catatan Utang</h1>
+      <nav class="nav">
+        <a href="#ringkasan" class="active">Ringkasan</a>
+        <a href="#transaksi-terakhir">Terakhir</a>
+        <a href="form.html">Tambah</a>
+        <a href="settings.html">Pengaturan</a>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="card" id="ringkasan">
+        <h2>Ringkasan</h2>
+        <div class="summary-row">
+          <div class="summary-card">
+            <div class="muted">Total Utang</div>
+            <div id="totalUtang" class="large">Rp0</div>
+          </div>
+          <div class="summary-card">
+            <div class="muted">Total Piutang</div>
+            <div id="totalPiutang" class="large">Rp0</div>
+          </div>
+        </div>
+        <div style="margin-top: 12px">
+          <button onclick="location.href='form.html'" class="btn">
+            Tambah Transaksi
+          </button>
+          <button onclick="location.href='list.html'" class="btn ghost">
+            Lihat Semua
+          </button>
+        </div>
+      </section>
+
+      <section class="card small" id="transaksi-terakhir">
+        <h3>Transaksi Terakhir</h3>
+        <ul id="recentList" class="list"></ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <small>Prototype Lofi — Data lokal (demo)</small>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

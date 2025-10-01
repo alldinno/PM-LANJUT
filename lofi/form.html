@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Form Transaksi - Catatan Utang</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg">
+  <header class="topbar">
+    <h1 class="brand">Catatan Utang</h1>
+    <nav class="nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="list.html">Daftar</a>
+      <a href="form.html" class="active">Tambah</a>
+      <a href="settings.html">Pengaturan</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="card small">
+      <h2>Form Transaksi</h2>
+      <form id="transForm">
+        <label>Jenis
+          <select name="tipe" required>
+            <option value="utang">Utang</option>
+            <option value="piutang">Piutang</option>
+          </select>
+        </label>
+        <label>Nama Orang
+          <input name="nama_orang" type="text" required placeholder="Nama orang / pihak" />
+        </label>
+        <label>Jumlah (Rp)
+          <input name="jumlah" type="number" required placeholder="10000" />
+        </label>
+        <label>Tanggal
+          <input name="tanggal" type="date" required />
+        </label>
+        <label>Catatan
+          <textarea name="catatan" rows="3" placeholder="Catatan (opsional)"></textarea>
+        </label>
+        <div class="row">
+          <button type="submit" class="btn">Simpan</button>
+          <button type="button" id="cancelBtn" class="btn ghost">Batal</button>
+        </div>
+      </form>
+    </section>
+  </main>
+<script src="script.js"></script>
+</body>
+</html>
