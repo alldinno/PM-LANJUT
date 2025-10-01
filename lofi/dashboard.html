@@ -9,12 +9,6 @@
   <body class="bg">
     <header class="topbar">
       <h1 class="brand">Catatan Utang</h1>
-      <nav class="nav">
-        <a href="#ringkasan" class="active">Ringkasan</a>
-        <a href="#transaksi-terakhir">Terakhir</a>
-        <a href="form.html">Tambah</a>
-        <a href="settings.html">Pengaturan</a>
-      </nav>
     </header>
     <main class="container">
       <section class="card" id="ringkasan">
@@ -30,9 +24,6 @@
           </div>
         </div>
         <div style="margin-top: 12px">
-          <button onclick="location.href='form.html'" class="btn">
-            Tambah Transaksi
-          </button>
           <button onclick="location.href='list.html'" class="btn ghost">
             Lihat Semua
           </button>
@@ -45,8 +36,20 @@
       </section>
     </main>
     <footer class="footer">
-      <small>Prototype Lofi — Data lokal (demo)</small>
+      <small>Prototype lofi Utang-Piutang — Data lokal (demo)</small>
     </footer>
+
+    <div class="bottombar">
+      <nav class="nav">
+        <a href="dashboard.html" class="active">Beranda</a>
+        <a href="list.html">Daftar</a>
+        <a href="form.html">Tambah</a>
+        <a href="settings.html">Pengaturan</a>
+      </nav>
+    </div>
+
+    <a href="form.html" class="fab">+</a>
+
     <script src="script.js"></script>
   </body>
 </html>

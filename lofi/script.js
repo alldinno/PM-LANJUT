@@ -17,84 +17,100 @@ function calcSummary(){
   s.transactions.forEach(t=>{ if(t.tipe==='utang') utang += Number(t.jumlah); else piutang += Number(t.jumlah)});
   return {utang, piutang};
 }
-function requireAuthOrRedirect(page){
+
+// --- FUNGSI OTENTIKASI ---
+function requireAuthOrRedirect(){
   const pin = localStorage.getItem(PIN_KEY);
-  if(!pin){
-    // no pin set: let user go to settings to set pin, or allow access for demo
-    return;
-  }
   const current = document.location.pathname.split('/').pop();
-  if(current==='login.html' || current==='index.html') return;
-  // For simplicity: if no session, redirect to login (we simulate session via sessionStorage)
+  
+  // Jika PIN BELUM DISET (DEMO MODE) atau sedang di halaman Login, biarkan
+  if(!pin || current==='login.html' || current==='index.html') return;
+  
+  // Jika PIN ADA, tapi BELUM ADA sesi otentikasi, redirect ke login
   if(!sessionStorage.getItem('lofi_authenticated')){
     location.href = 'login.html';
   }
 }
+function initLogin(){
+  const pinInput = document.getElementById('pinInput');
+  const loginBtn = document.getElementById('loginBtn');
+  const setupBtn = document.getElementById('setupBtn');
 
-// --- Fungsi Smooth Scrolling (Adopted dari 1script.js) ---
+  // Cek apakah PIN sudah ada atau belum
+  const currentPin = localStorage.getItem(PIN_KEY);
+  if (currentPin) {
+      setupBtn.textContent = 'Lupa PIN?';
+      setupBtn.onclick = () => alert("Untuk demo, jika lupa PIN silakan Hapus Data App di Pengaturan Browser.");
+  } else {
+      setupBtn.textContent = 'Atur PIN Baru';
+      setupBtn.onclick = () => {
+          const newPin = prompt("Masukkan PIN 4-6 digit untuk diatur:");
+          if (newPin && newPin.length >= 4 && newPin.length <= 6) {
+              localStorage.setItem(PIN_KEY, newPin);
+              alert("PIN berhasil diatur. Silakan login.");
+              location.reload();
+          } else if (newPin !== null) {
+              alert("PIN harus 4-6 digit.");
+          }
+      };
+  }
+
+  loginBtn.onclick = () => {
+      const inputPin = pinInput.value;
+      if (!currentPin || inputPin === currentPin) {
+          // Jika PIN belum diatur, atau PIN benar, otentikasi berhasil
+          sessionStorage.setItem('lofi_authenticated', 'true');
+          location.href = 'dashboard.html';
+      } else {
+          alert('PIN salah atau tidak sesuai.');
+      }
+  };
+}
+// -------------------------
+
+// --- FUNGSI SMOOTH SCROLLING ---
 /**
  * Menginisialisasi smooth scrolling untuk elemen link yang ditargetkan.
- * Link hanya akan di-scroll jika href-nya dimulai dengan '#'.
- * @param {string} selector - Selector CSS untuk link navigasi (misalnya: '.nav a').
+ * Hanya berfungsi jika href dimulai dengan '#'.
  */
 function initSmoothScrolling(selector){
   let links = document.querySelectorAll(selector);
-
   links.forEach(target =>{
-
      target.onclick = function(e){
-
         let href = target.getAttribute('href');
-        
-        // Memastikan href adalah ID (dimulai dengan #) dan elemennya ada
+        // Hanya proses jika href adalah ID dan elemennya ada
         if(href && href.startsWith('#') && document.querySelector(href)){
-           e.preventDefault(); // Mencegah aksi default HANYA jika itu adalah link smooth scroll
+           e.preventDefault(); 
            let offetTop = document.querySelector(href).offsetTop;
-
-           // Menggunakan window.scroll() untuk pengguliran yang halus
            window.scroll({ 
               top : offetTop,
               behavior : "smooth"
            });
         }
-        // Jika href bukan ID (#), biarkan link menjalankan aksi default (pindah halaman)
      };
-
   });
 }
-// ------------------------------------------------------------------
+// -----------------------------
 
-// --- Page initializers ---
+// --- PAGE INITIALIZERS ---
 document.addEventListener('DOMContentLoaded', function(){
+  // 1. Cek Autentikasi
+  requireAuthOrRedirect();
+
+  // 2. Inisialisasi halaman berdasarkan nama file
   const path = document.location.pathname.split('/').pop();
-  if(path==='login.html' || path===''){ initLogin(); }
+  if(path==='login.html'){ initLogin(); }
   if(path==='dashboard.html' || path===''){ initDashboard(); }
   if(path==='form.html'){ initForm(); }
   if(path==='list.html'){ initList(); }
   if(path==='settings.html'){ initSettings(); }
   
-  // 🎯 Panggil fungsi smooth scrolling untuk semua link di dalam <nav class="nav">
-  initSmoothScrolling('.nav a'); 
+  // 3. Panggil smooth scrolling untuk navigasi internal (hanya di dashboard.html)
+  if(path==='dashboard.html'){
+    // Target link di Bottombar/Navigasi Topbar yang memiliki href="#id"
+    initSmoothScrolling('.nav a'); 
+  }
 });
-
-// Login page
-function initLogin(){
-  const loginBtn = document.getElementById('loginBtn');
-  const setupBtn = document.getElementById('setupBtn');
-  const pinInput = document.getElementById('pinInput');
-  loginBtn && loginBtn.addEventListener('click', ()=>{
-    const stored = localStorage.getItem(PIN_KEY);
-    if(!stored){
-      alert('PIN belum diset. Silakan atur PIN di Pengaturan.');
-      location.href = 'settings.html'; return;
-    }
-    if(pinInput.value === stored){
-      sessionStorage.setItem('lofi_authenticated','1');
-      location.href = 'dashboard.html';
-    } else alert('PIN salah.');
-  });
-  setupBtn && setupBtn.addEventListener('click', ()=> location.href='settings.html');
-}
 
 // Dashboard
 function initDashboard(){
@@ -187,11 +203,16 @@ function initSettings(){
     if(newPin.value.length<4){ alert('PIN minimal 4 digit'); return; }
     localStorage.setItem(PIN_KEY, newPin.value);
     alert('PIN tersimpan.');
+    // Setelah menyimpan PIN, wajibkan re-login untuk sesi ini
+    sessionStorage.removeItem('lofi_authenticated');
   });
   clearData && clearData.addEventListener('click', ()=>{
     if(!confirm('Hapus semua data transaksi?')) return;
     localStorage.removeItem(STORE_KEY);
+    localStorage.removeItem(PIN_KEY); // Hapus juga PIN
+    sessionStorage.removeItem('lofi_authenticated');
     alert('Data dihapus.');
+    location.href = 'login.html';
   });
   exportBtn && exportBtn.addEventListener('click', ()=>{
     const s = loadStore();

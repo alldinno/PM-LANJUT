@@ -1,23 +1,35 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Login - Catatan Utang</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body class="bg">
-  <main class="center-card">
-    <div class="card small">
-      <h2>Masuk (PIN)</h2>
-      <p class="muted">Masukkan PIN 4 digit untuk membuka aplikasi (demo offline).</p>
-      <input id="pinInput" type="password" maxlength="6" placeholder="••••" inputmode="numeric" />
-      <div class="row">
-        <button id="loginBtn" class="btn">Buka</button>
-        <button id="setupBtn" class="btn ghost">Atur PIN</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login - Catatan Utang</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg">
+    <main class="center-card">
+      <div class="card small">
+        <h2>Masuk (PIN)</h2>
+        <p class="muted">
+          Masukkan PIN 4 digit untuk membuka aplikasi (demo offline).
+        </p>
+        <input
+          id="pinInput"
+          type="password"
+          maxlength="6"
+          placeholder="••••"
+          inputmode="numeric"
+        />
+        <div class="row">
+          <button id="loginBtn" class="btn">Buka</button>
+          <button id="setupBtn" class="btn ghost">Atur PIN</button>
+        </div>
+        <p class="muted small-text">
+          Catatan: Ini adalah mock lofi — data disimpan di LocalStorage untuk
+          demo.
+        </p>
       </div>
-      <p class="muted small-text">Catatan: Ini adalah mock lofi — data disimpan di LocalStorage untuk demo.</p>
-    </div>
-  </main>
-<script src="script.js"></script>
-</body>
+    </main>
+    <script src="script.js"></script>
+  </body>
 </html>
